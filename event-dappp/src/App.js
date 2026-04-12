@@ -752,15 +752,13 @@ function AppContent() {
   };
 
   const renderPage = () => {
-    // Show loading/error states for subgraph data
-    if (status === 'pending') return <div className="loading-message">Loading events...</div>;
-    if (status === 'error') return <div className="error-message">Error fetching data from the Subgraph.</div>;
-
     switch (currentPage) {
       case 'event-list':
+        if (status === 'pending') return <div className="loading-message">Loading events...</div>;
+        if (status === 'error') return <div className="error-message">Error fetching data from the Subgraph.</div>;
         return (
           <EventList 
-            events={data.events} 
+            events={data?.events ?? []} 
             currentAccount={currentAccount} 
             setLoading={setLoading} 
             setMessage={setMessage} 
@@ -782,11 +780,13 @@ function AppContent() {
           />
         );
       case 'user-profile':
+        if (status === 'pending') return <div className="loading-message">Loading profile data...</div>;
+        if (status === 'error') return <div className="error-message">Error fetching profile data from the Subgraph.</div>;
         // Filter tickets and events for the current user
-        const userTickets = data.tickets.filter(ticket => 
+        const userTickets = (data?.tickets ?? []).filter(ticket => 
           ticket.owner.toLowerCase() === currentAccount?.toLowerCase()
         );
-        const userEvents = data.events.filter(event => 
+        const userEvents = (data?.events ?? []).filter(event => 
           event.organizer.toLowerCase() === currentAccount?.toLowerCase()
         );
         return (
@@ -794,7 +794,7 @@ function AppContent() {
             userEvents={userEvents}
             userTickets={userTickets}
             currentAccount={currentAccount}
-            allEvents={data.events}
+            allEvents={data?.events ?? []}
             userInfo={userInfo}
           />
         );
