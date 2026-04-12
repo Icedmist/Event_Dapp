@@ -1,7 +1,5 @@
 # Contributing Guide
 
-Thanks for contributing to Event_Dapp.
-
 This guide is intentionally simple so anyone can start quickly.
 
 ## 1) Before You Start
